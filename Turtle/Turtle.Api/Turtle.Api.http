@@ -1,0 +1,41 @@
+@host = http://localhost:5080
+
+### 1. Отримати токен
+POST {{host}}/api/session
+
+### Підставте токен з відповіді вище
+@token = PASTE_TOKEN_HERE
+
+### 2. Заклади з груповим замовленням
+GET {{host}}/api/restaurants?group=true
+X-Turtle-Token: {{token}}
+
+### 3. Меню закладу
+GET {{host}}/api/restaurants/craft-pizza
+X-Turtle-Token: {{token}}
+
+### 4. Профіль
+GET {{host}}/api/profile
+X-Turtle-Token: {{token}}
+
+### 5. Додати адресу
+POST {{host}}/api/profile/addresses
+X-Turtle-Token: {{token}}
+Content-Type: application/json
+
+{ "label": "Дім", "street": "вул. Хрещатик, 22", "note": "кв. 5" }
+
+### 6. Створити групу
+POST {{host}}/api/groups
+X-Turtle-Token: {{token}}
+Content-Type: application/json
+
+{ "restaurantSlug": "craft-pizza", "name": "Обід в офісі", "deadlineMinutes": 30, "splitDeliveryEqually": true, "autoRemind": true }
+
+### 7. Стан групи (код з відповіді вище)
+GET {{host}}/api/groups/ABC123
+X-Turtle-Token: {{token}}
+
+### 8. Сповіщення
+GET {{host}}/api/notifications
+X-Turtle-Token: {{token}}

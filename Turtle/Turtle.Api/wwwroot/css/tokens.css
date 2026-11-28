@@ -1,0 +1,67 @@
+/* Дизайн-токени Turtle — ті самі значення, що й Variables у Figma (сторінка «02 Foundations») */
+:root {
+  color-scheme: light;
+
+  /* Колір: основна палітра */
+  --primary-900: #10361A;
+  --primary-800: #174A1B;
+  --primary-700: #1E5B23;
+  --primary-100: #D5E8B8;
+
+  /* Колір: вторинна палітра */
+  --secondary-500: #7FB95A;
+  --secondary-100: #E9F2DC;
+
+  /* Колір: нейтральна палітра */
+  --neutral-900: #1B2A17;
+  --neutral-600: #4F6B3F;
+  --neutral-500: #68775D;
+  --neutral-400: #879679;
+  --neutral-300: #C9D9B5;
+  --neutral-50: #F4F8EE;
+  --neutral-0: #FFFFFF;
+
+  /* Колір: семантичні */
+  --success: #2E7D32;
+  --error: #C62828;
+  --error-100: #FDECEA;
+  --warning: #B45309;
+  --warning-100: #FEF3E2;
+  --info: #0369A1;
+
+  /* Відступи (space-1 … space-8) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Типографіка */
+  --font-head: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-text: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Радіуси */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Рух */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 300ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  --shadow-pop: 0 12px 32px rgba(27, 42, 23, .16);
+  --container: 1200px;
+  --header-h: 80px;
+}
+
+/* Затверджена дизайн-система Turtle — світла, тому в темному режимі ОС палітра не змінюється */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: light; }
+}

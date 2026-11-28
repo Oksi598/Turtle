@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turtle — доставка їжі й групові замовлення</title>
+  <meta name="description" content="Turtle — сервіс доставки їжі, де компанія друзів замовляє разом, а кожен платить лише за себе.">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="/" aria-label="Turtle — на головну">
+        <img src="/img/logo.svg" alt="" width="36" height="36"><span>Turtle</span>
+      </a>
+      <nav class="nav" aria-label="Основна навігація">
+        <a href="/" data-nav="home">Заклади</a>
+        <a href="/groups" data-nav="groups">Мої групи</a>
+        <a href="/help" data-nav="help">Допомога</a>
+      </nav>
+      <div class="header__right">
+        <button class="pill-address" id="addressPill" type="button"></button>
+        <div style="position:relative">
+          <button class="iconbtn" id="bellBtn" type="button" aria-label="Сповіщення" aria-expanded="false">
+            <span data-icon="bell"></span><span class="dot" id="bellDot" hidden></span>
+          </button>
+          <div id="notifPanel" hidden></div>
+        </div>
+        <a class="iconbtn" id="cartBtn" href="/checkout" aria-label="Кошик">
+          <span data-icon="cart"></span><span class="dot" id="cartDot" hidden></span>
+        </a>
+        <a class="avatar" id="avatarLink" href="/profile" aria-label="Профіль">?</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
