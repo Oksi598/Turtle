@@ -5,7 +5,6 @@ using Turtle.Api.Models;
 
 namespace Turtle.Api.Controllers;
 
-/// <summary>Видає новий токен сесії. Викликається фронтендом один раз на браузер.</summary>
 [ApiController]
 [Route("api/session")]
 public class SessionController : ControllerBase

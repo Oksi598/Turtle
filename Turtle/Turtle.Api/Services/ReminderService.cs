@@ -4,11 +4,7 @@ using Turtle.Api.Models;
 
 namespace Turtle.Api.Services;
 
-/// <summary>
-/// Фонова служба: кожні 20 секунд перевіряє групові замовлення
-/// й автоматично нагадує учасникам про оплату за 15 хвилин до дедлайну.
-/// Так організатору не доводиться самому «вибивати» гроші з друзів.
-/// </summary>
+
 public class ReminderService : BackgroundService
 {
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(20);

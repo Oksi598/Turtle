@@ -3,10 +3,8 @@ using Turtle.Api.Models;
 
 namespace Turtle.Api.Services;
 
-/// <summary>Перетворення сутностей бази на DTO для фронтенду.</summary>
 public static class Mapper
 {
-    /// <summary>SQLite не зберігає «вид» дати, тому явно позначаємо всі дати як UTC.</summary>
     public static DateTime Utc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
 
     public static RestaurantDto ToDto(Restaurant r) => new(
@@ -23,10 +21,7 @@ public static class Mapper
     public static NotificationDto ToDto(Notification n) =>
         new(n.Id, n.Text, n.Kind, n.Link, Utc(n.CreatedAt), n.IsRead);
 
-    /// <summary>
-    /// Статус оплати учасника для бейджа: оплачено / очікує / не оплатив.
-    /// «Не оплатив» — якщо збір завершився або учасник уже отримав нагадування.
-    /// </summary>
+   
     public static string MemberStatus(GroupMember m, GroupOrder g, DateTime nowUtc)
     {
         if (m.Status == PaymentStatus.Paid) return "paid";
@@ -52,11 +47,9 @@ public static class Mapper
             .ToList();
     }
 
-    /// <summary>Учасники, які мають щось оплатити (додали страви) або вже оплатили.</summary>
     public static List<GroupMember> Payers(GroupOrder g) =>
         g.Members.Where(m => m.Status == PaymentStatus.Paid || m.ItemsTotal > 0).ToList();
 
-    /// <summary>Чи може організатор оформити замовлення і чому ні.</summary>
     public static (bool CanPlace, string Hint) PlaceState(GroupOrder g, DateTime nowUtc)
     {
         if (g.Status == GroupStatus.Placed) return (false, "Замовлення вже оформлено");

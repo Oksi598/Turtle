@@ -7,7 +7,6 @@ using Turtle.Api.Services;
 
 namespace Turtle.Api.Controllers;
 
-/// <summary>Особисті замовлення та відстеження будь-якого замовлення.</summary>
 [ApiController]
 [Route("api/orders")]
 public class OrdersController : ControllerBase
@@ -21,7 +20,6 @@ public class OrdersController : ControllerBase
         _currentUser = currentUser;
     }
 
-    /// <summary>Оформити й оплатити особисте замовлення.</summary>
     [HttpPost]
     public async Task<ActionResult<IdDto>> Create(CreateOrderRequest request)
     {
@@ -82,7 +80,6 @@ public class OrdersController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, new IdDto(order.Id));
     }
 
-    /// <summary>Деталі замовлення з етапами доставки.</summary>
     [HttpGet("{id:int}")]
     public async Task<OrderDetailDto> Get(int id)
     {

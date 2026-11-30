@@ -2,10 +2,6 @@ using Turtle.Api.Dtos;
 
 namespace Turtle.Api.Services;
 
-/// <summary>
-/// Імітація платіжного шлюзу. Справжні гроші не списуються.
-/// Картка •••• 0002 навмисно повертає відмову — це альтернативна гілка сценарію.
-/// </summary>
 public static class PaymentService
 {
     public static readonly IReadOnlyList<CardDto> Cards = new[]

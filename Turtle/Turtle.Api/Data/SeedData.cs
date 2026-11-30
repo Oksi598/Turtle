@@ -2,7 +2,6 @@ using Turtle.Api.Models;
 
 namespace Turtle.Api.Data;
 
-/// <summary>Початкові дані: заклади та їхні меню. Додаються, якщо база порожня.</summary>
 public static class SeedData
 {
     public static void EnsureSeeded(TurtleDbContext db)

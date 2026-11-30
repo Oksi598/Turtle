@@ -6,7 +6,6 @@ using Turtle.Api.Services;
 
 namespace Turtle.Api.Controllers;
 
-/// <summary>Каталог закладів, пошук і меню.</summary>
 [ApiController]
 [Route("api/restaurants")]
 public class RestaurantsController : ControllerBase
@@ -15,18 +14,13 @@ public class RestaurantsController : ControllerBase
 
     public RestaurantsController(TurtleDbContext db) => _db = db;
 
-    /// <summary>
-    /// Список закладів із фільтрами.
-    /// q — пошук за назвою, категорією або стравою; category — категорія;
-    /// fast — до 30 хв; free — безкоштовна доставка; top — рейтинг 4.6+; group — можна замовити разом.
-    /// </summary>
+    
     [HttpGet]
     public async Task<List<RestaurantDto>> GetAll(
         [FromQuery] string? q, [FromQuery] string? category,
         [FromQuery] bool fast = false, [FromQuery] bool free = false,
         [FromQuery] bool top = false, [FromQuery] bool group = false)
     {
-        // Закладів небагато, тому фільтруємо в пам’яті: так пошук працює без урахування регістру й для кирилиці
         var restaurants = await _db.Restaurants.Include(r => r.Dishes).OrderBy(r => r.Id).ToListAsync();
 
         IEnumerable<Models.Restaurant> query = restaurants;
@@ -51,7 +45,6 @@ public class RestaurantsController : ControllerBase
         return query.Select(Mapper.ToDto).ToList();
     }
 
-    /// <summary>Сторінка закладу з меню, розбитим на вкладки.</summary>
     [HttpGet("{slug}")]
     public async Task<RestaurantDetailDto> Get(string slug)
     {

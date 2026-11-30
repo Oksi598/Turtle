@@ -1,6 +1,5 @@
 namespace Turtle.Api.Dtos;
 
-// Відповіді API. Сутності бази назовні не віддаються — лише ці DTO.
 
 public record SessionDto(string Token);
 
@@ -33,7 +32,6 @@ public record MemberDto(
     string Name,
     bool IsOrganizer,
     bool IsMe,
-    // paid — оплачено, waiting — очікує, unpaid — не оплатив вчасно або отримав нагадування
     string Status,
     IReadOnlyList<CartLineDto> Items,
     int ItemsTotal,
@@ -76,7 +74,6 @@ public record MyGroupDto(
 
 public record OrderItemDto(string Name, int Price, int Quantity, string MemberName);
 
-// State: done — етап пройдено, current — поточний, next — ще попереду
 public record TrackStepDto(string Title, DateTime? At, string State);
 
 public record OrderSummaryDto(

@@ -3,7 +3,6 @@ using Turtle.Api.Models;
 
 namespace Turtle.Api.Data;
 
-/// <summary>Контекст бази даних (EF Core + SQLite).</summary>
 public class TurtleDbContext : DbContext
 {
     public TurtleDbContext(DbContextOptions<TurtleDbContext> options) : base(options) { }
@@ -25,7 +24,6 @@ public class TurtleDbContext : DbContext
         modelBuilder.Entity<Restaurant>().HasIndex(r => r.Slug).IsUnique();
         modelBuilder.Entity<GroupOrder>().HasIndex(g => g.Code).IsUnique();
 
-        // Організатор групи — окремий зв’язок із User, без каскадного видалення
         modelBuilder.Entity<GroupOrder>()
             .HasOne(g => g.Organizer)
             .WithMany()

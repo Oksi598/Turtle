@@ -1,9 +1,6 @@
 namespace Turtle.Api.Models;
 
-/// <summary>
-/// Користувач сайту. Реєстрація не потрібна: браузер отримує токен сесії
-/// (POST /api/session) і надсилає його в заголовку X-Turtle-Token.
-/// </summary>
+
 public class User
 {
     public int Id { get; set; }

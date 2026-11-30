@@ -2,10 +2,6 @@ using Turtle.Api.Dtos;
 
 namespace Turtle.Api.Services;
 
-/// <summary>
-/// Очікувана помилка з текстом для користувача.
-/// Middleware перетворює її на відповідь { "message": "..." } з потрібним HTTP-кодом.
-/// </summary>
 public class ApiException : Exception
 {
     public int StatusCode { get; }
@@ -21,7 +17,6 @@ public class ApiException : Exception
     public static ApiException Conflict(string message) => new(StatusCodes.Status409Conflict, message);
 }
 
-/// <summary>Перехоплює помилки й повертає їх у форматі JSON.</summary>
 public class ApiExceptionMiddleware
 {
     private readonly RequestDelegate _next;

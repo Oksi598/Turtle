@@ -8,7 +8,6 @@ using Turtle.Api.Services;
 
 namespace Turtle.Api.Controllers;
 
-/// <summary>Профіль поточного користувача: дані, адреси, історія замовлень і груп.</summary>
 [ApiController]
 [Route("api/profile")]
 public class ProfileController : ControllerBase
@@ -115,7 +114,6 @@ public class ProfileController : ControllerBase
         return ToDto(user);
     }
 
-    /// <summary>Історія: особисті замовлення та групові, у яких користувач брав участь.</summary>
     [HttpGet("orders")]
     public async Task<List<OrderSummaryDto>> Orders()
     {
@@ -142,7 +140,6 @@ public class ProfileController : ControllerBase
             var membership = isGroup ? myMemberships.FirstOrDefault(m => m.GroupOrderId == o.GroupOrderId) : null;
             if (membership != null) myTotal = membership.PaidAmount;
 
-            // Учасник, який не встиг оплатити, бачить групу, але не замовлення
             if (isGroup && membership != null && membership.Status != PaymentStatus.Paid) continue;
 
             result.Add(new OrderSummaryDto(o.Id, o.Restaurant?.Name ?? "", o.Restaurant?.ImageUrl ?? "",
@@ -152,7 +149,6 @@ public class ProfileController : ControllerBase
         return result;
     }
 
-    /// <summary>Групові замовлення, у яких користувач є учасником.</summary>
     [HttpGet("groups")]
     public async Task<List<MyGroupDto>> Groups()
     {

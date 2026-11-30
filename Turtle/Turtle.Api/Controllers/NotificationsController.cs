@@ -6,7 +6,6 @@ using Turtle.Api.Services;
 
 namespace Turtle.Api.Controllers;
 
-/// <summary>Сповіщення користувача. Фронтенд опитує цей метод кожні кілька секунд.</summary>
 [ApiController]
 [Route("api/notifications")]
 public class NotificationsController : ControllerBase
@@ -20,7 +19,6 @@ public class NotificationsController : ControllerBase
         _currentUser = currentUser;
     }
 
-    /// <summary>Без afterId — останні 20 сповіщень; з afterId — лише нові, з Id більшим за afterId.</summary>
     [HttpGet]
     public async Task<NotificationsDto> Get([FromQuery] int? afterId)
     {

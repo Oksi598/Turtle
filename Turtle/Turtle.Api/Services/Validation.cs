@@ -1,6 +1,5 @@
 namespace Turtle.Api.Services;
 
-/// <summary>Спільні перевірки введених даних.</summary>
 public static class Validation
 {
     public static string PersonName(string? value)

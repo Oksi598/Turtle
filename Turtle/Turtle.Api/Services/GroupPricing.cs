@@ -4,11 +4,7 @@ namespace Turtle.Api.Services;
 
 public record MemberPrice(int ItemsTotal, int DeliveryShare, int Total);
 
-/// <summary>
-/// Розрахунок, хто скільки платить у груповому замовленні.
-/// Частка доставки фіксується в момент оплати; решта доставки ділиться між тими,
-/// хто ще не оплатив (порівну або пропорційно до суми їхніх страв).
-/// </summary>
+
 public static class GroupPricing
 {
     public static Dictionary<int, MemberPrice> Calculate(GroupOrder group, int deliveryFee)
@@ -39,7 +35,6 @@ public static class GroupPricing
         return result;
     }
 
-    /// <summary>Ділить суму на частини: порівну (з залишком на перших) або пропорційно вагам.</summary>
     public static int[] Split(int amount, IReadOnlyList<int> weights, bool equally)
     {
         var n = weights.Count;

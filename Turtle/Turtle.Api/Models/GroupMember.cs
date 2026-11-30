@@ -8,7 +8,6 @@ public enum PaymentStatus
     Paid
 }
 
-/// <summary>Учасник групового замовлення зі своїм кошиком.</summary>
 public class GroupMember
 {
     public int Id { get; set; }
@@ -23,9 +22,7 @@ public class GroupMember
     public DateTime JoinedAt { get; set; }
 
     public PaymentStatus Status { get; set; } = PaymentStatus.Waiting;
-    /// <summary>Скільки учасник заплатив усього (страви + частка доставки).</summary>
     public int PaidAmount { get; set; }
-    /// <summary>Частка доставки, зафіксована в момент оплати.</summary>
     public int PaidDeliveryShare { get; set; }
     public string PaidCardLast4 { get; set; } = "";
     public DateTime? PaidAt { get; set; }

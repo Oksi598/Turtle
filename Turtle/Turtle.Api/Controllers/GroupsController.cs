@@ -7,11 +7,7 @@ using Turtle.Api.Services;
 
 namespace Turtle.Api.Controllers;
 
-/// <summary>
-/// Групове замовлення — головна функція Turtle:
-/// створення групи, приєднання за посиланням, спільний кошик, оплата своєї частини,
-/// нагадування та оформлення замовлення організатором.
-/// </summary>
+
 [ApiController]
 [Route("api/groups")]
 public class GroupsController : ControllerBase
@@ -28,7 +24,6 @@ public class GroupsController : ControllerBase
         _currentUser = currentUser;
     }
 
-    /// <summary>Створити групу. Поточний користувач стає організатором.</summary>
     [HttpPost]
     public async Task<ActionResult<CodeDto>> Create(CreateGroupRequest request)
     {
@@ -89,7 +84,6 @@ public class GroupsController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, new CodeDto(group.Code));
     }
 
-    /// <summary>Стан групи. Доступно всім, хто має посилання (так друг бачить, куди його запрошують).</summary>
     [HttpGet("{code}")]
     public async Task<GroupDto> Get(string code)
     {
@@ -98,7 +92,6 @@ public class GroupsController : ControllerBase
         return await ToDtoAsync(group, user);
     }
 
-    /// <summary>Приєднатися до групи за посиланням (без реєстрації — лише ім’я).</summary>
     [HttpPost("{code}/join")]
     public async Task<GroupDto> Join(string code, JoinGroupRequest request)
     {
@@ -135,7 +128,6 @@ public class GroupsController : ControllerBase
         return await ToDtoAsync(group, user);
     }
 
-    /// <summary>Встановити кількість страви у своєму кошику (0 — прибрати страву).</summary>
     [HttpPut("{code}/cart")]
     public async Task<GroupDto> SetCartItem(string code, SetCartItemRequest request)
     {
@@ -166,7 +158,6 @@ public class GroupsController : ControllerBase
         return await ToDtoAsync(group, user);
     }
 
-    /// <summary>Оплатити свою частину: свої страви + частку доставки.</summary>
     [HttpPost("{code}/pay")]
     public async Task<GroupDto> Pay(string code, PayRequest request)
     {
@@ -194,7 +185,6 @@ public class GroupsController : ControllerBase
         return await ToDtoAsync(group, user);
     }
 
-    /// <summary>Організатор вручну нагадує всім, хто ще не оплатив.</summary>
     [HttpPost("{code}/remind")]
     public async Task<GroupDto> Remind(string code)
     {
@@ -226,7 +216,6 @@ public class GroupsController : ControllerBase
         return await ToDtoAsync(group, user);
     }
 
-    /// <summary>Увімкнути або вимкнути автоматичні нагадування.</summary>
     [HttpPut("{code}/auto-remind")]
     public async Task<GroupDto> SetAutoRemind(string code, SetAutoRemindRequest request)
     {
@@ -239,7 +228,6 @@ public class GroupsController : ControllerBase
         return await ToDtoAsync(group, user);
     }
 
-    /// <summary>Учасник виходить із групи (лише якщо ще не оплатив).</summary>
     [HttpPost("{code}/leave")]
     public async Task<IActionResult> Leave(string code)
     {
@@ -262,10 +250,6 @@ public class GroupsController : ControllerBase
         return NoContent();
     }
 
-    /// <summary>
-    /// Організатор оформлює замовлення: до закладу йдуть страви всіх, хто оплатив.
-    /// До дедлайну потрібно, щоб оплатили всі; після дедлайну неоплачені страви не враховуються.
-    /// </summary>
     [HttpPost("{code}/place")]
     public async Task<ActionResult<IdDto>> Place(string code)
     {
@@ -315,7 +299,6 @@ public class GroupsController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, new IdDto(order.Id));
     }
 
-    // ---------- допоміжні методи ----------
 
     private async Task<GroupOrder> LoadAsync(string code)
     {
@@ -347,7 +330,6 @@ public class GroupsController : ControllerBase
             throw ApiException.Forbidden("Це може зробити лише організатор групи");
     }
 
-    /// <summary>Учасник, який ще може змінювати кошик і платити.</summary>
     private static GroupMember RequireEditableMember(GroupOrder group, User user)
     {
         var member = group.Members.FirstOrDefault(m => m.UserId == user.Id)

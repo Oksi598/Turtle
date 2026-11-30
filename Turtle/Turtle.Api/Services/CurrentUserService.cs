@@ -4,10 +4,7 @@ using Turtle.Api.Models;
 
 namespace Turtle.Api.Services;
 
-/// <summary>
-/// Визначає поточного користувача за токеном із заголовка X-Turtle-Token.
-/// Токен видається один раз (POST /api/session) і зберігається в браузері.
-/// </summary>
+
 public class CurrentUserService
 {
     public const string HeaderName = "X-Turtle-Token";

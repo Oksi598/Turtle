@@ -1,6 +1,5 @@
 namespace Turtle.Api.Models;
 
-/// <summary>Страва в кошику учасника групового замовлення.</summary>
 public class CartItem
 {
     public int Id { get; set; }

@@ -2,10 +2,7 @@ using Turtle.Api.Dtos;
 
 namespace Turtle.Api.Services;
 
-/// <summary>
-/// Етапи доставки. Для демонстрації час пришвидшено:
-/// приготування починається через 15 с, кур’єр виїжджає через 40 с, доставка — через 75 с.
-/// </summary>
+
 public static class OrderTracking
 {
     private static readonly (string Title, int AtSeconds)[] Stages =
