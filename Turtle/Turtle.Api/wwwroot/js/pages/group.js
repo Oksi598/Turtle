@@ -5,7 +5,7 @@ import {
   icon, esc, money, time, timeLeft, dishCard, participantRow, emptyState, alertBox,
   toast, busy, fieldError
 } from '../ui.js';
-import { openInvite, confirmModal } from '../modals.js';
+import { openInvite, confirmModal, openDishModal } from '../modals.js';
 import { navigate } from '../router.js';
 
 const POLL_MS = 3000;
@@ -18,6 +18,7 @@ export default async function groupPage({ root, params, query }) {
   let timer = null;
   let inFlight = false;
   let lastJson = JSON.stringify(group);
+  let lastAdded = null; // ЛР4, проблема 3: підсвітка щойно доданої страви
 
   const me = () => group.members.find(m => m.isMe);
   const closed = () => group.isDeadlinePassed || group.status === 'placed';
@@ -104,6 +105,19 @@ export default async function groupPage({ root, params, query }) {
         ${group.isDeadlinePassed ? `Збір завершено о ${time(group.deadline)}` : `Збір до ${time(group.deadline)} · ${timeLeft(group.deadline)}`}</span>
       <span class="row g2">${icon('pin', 18)} ${esc(group.deliveryAddress)}</span>
       <span class="row g2">${icon('users', 18)} організатор — ${esc(group.organizerName)}</span>`;
+    const box = root.querySelector('#panelTimer');
+    if (box) box.outerHTML = countdown();
+  }
+
+  // ЛР4, проблема 4: помітний відлік часу до кінця збору в панелі спільного кошика
+  function countdown() {
+    if (group.status === 'placed') return '<div id="panelTimer" hidden></div>';
+    const soon = !group.isDeadlinePassed && new Date(group.deadline) - Date.now() < 15 * 60000;
+    const cls = group.isDeadlinePassed ? 'countdown--passed' : soon ? 'countdown--soon' : '';
+    const text = group.isDeadlinePassed
+      ? `Збір завершено о ${time(group.deadline)}`
+      : `До кінця збору: ${timeLeft(group.deadline).replace('залишилось ', '')} · до ${time(group.deadline)}`;
+    return `<div class="countdown ${cls}" id="panelTimer" role="timer" aria-live="off">${icon('clock', 18)} ${text}</div>`;
   }
 
   function renderBanner() {
@@ -138,7 +152,7 @@ export default async function groupPage({ root, params, query }) {
     const canPay = !closed() && my.status !== 'paid';
 
     const myItems = my.items.length
-      ? `<div>${my.items.map(i => `<div class="line"><span class="body-s">${esc(i.name)}</span>
+      ? `<div>${my.items.map(i => `<div class="line ${i.dishId === lastAdded ? 'line--new' : ''}"><span class="body-s">${esc(i.name)}</span>
           <span class="row g3"><span class="qty">
             <button type="button" data-set="${i.dishId}" data-q="${i.quantity - 1}" aria-label="Менше ${esc(i.name)}" ${isLocked ? 'disabled' : ''}>−</button>${i.quantity}
             <button type="button" data-set="${i.dishId}" data-q="${i.quantity + 1}" aria-label="Більше ${esc(i.name)}" ${isLocked || i.quantity >= 20 ? 'disabled' : ''}>+</button></span>
@@ -174,6 +188,7 @@ export default async function groupPage({ root, params, query }) {
 
     root.querySelector('#groupPanel').innerHTML = `
       <div class="row between g3"><h4>Спільний кошик</h4><span class="body-s muted">оплатили ${group.paidCount} з ${group.payersCount}</span></div>
+      ${countdown()}
       ${group.members.map(m => participantRow(m)).join('')}
       <span class="h6" style="margin-top:8px">Ваші страви</span>
       ${myItems}
@@ -191,13 +206,28 @@ export default async function groupPage({ root, params, query }) {
       try {
         group = await api(`/groups/${code}/cart`, { method: 'PUT', body: { dishId, quantity } });
         lastJson = JSON.stringify(group);
+        lastAdded = successText ? dishId : null;
         renderDynamic();
-        if (successText) toast(successText);
+        if (successText) {
+          toast(successText);
+          flashPanel();
+        }
       } catch (err) {
         toast(err.message, 'error');
         await refresh();
       }
     });
+  }
+
+  // ЛР4, проблема 3: панель коротко підсвічується, щоб було видно, куди потрапила страва
+  function flashPanel() {
+    const panel = root.querySelector('#groupPanel');
+    if (!panel) return;
+    panel.classList.remove('panel--flash');
+    void panel.offsetWidth; // перезапуск анімації
+    panel.classList.add('panel--flash');
+    if (panel.getBoundingClientRect().top > window.innerHeight) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => { lastAdded = null; }, 1500);
   }
 
   async function refresh() {
@@ -230,8 +260,12 @@ export default async function groupPage({ root, params, query }) {
     const dishBtn = t.closest('[data-dish]');
     if (dishBtn) {
       const dish = menu.dishes.find(d => d.id === Number(dishBtn.dataset.dish));
-      const current = me().items.find(i => i.dishId === dish.id)?.quantity || 0;
-      return setQuantity(dish.id, current + 1, dishBtn, `${dish.name} — додано до спільного кошика`);
+      // ЛР4, проблема 3: як і на сторінці закладу — вікно з кількістю, а не мовчазне додавання одним кліком
+      return openDishModal(dish, quantity => {
+        const current = me().items.find(i => i.dishId === dish.id)?.quantity || 0;
+        setQuantity(dish.id, Math.min(20, current + quantity), dishBtn,
+          `${dish.name}${quantity > 1 ? ' ×' + quantity : ''} — додано до ваших страв у спільному кошику`);
+      });
     }
 
     const setBtn = t.closest('[data-set]');

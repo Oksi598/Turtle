@@ -153,6 +153,18 @@ export function alertBox(message, kind = 'error') {
 
 // ---------- Компоненти ----------
 
+/**
+ * Помітна пропозиція створити групове замовлення (ЛР4, проблема 1).
+ * Кнопка має data-create-group — сторінка сама відкриває вікно «Замовити разом».
+ */
+export function togetherCallout({ text = 'Кожен обере собі страви й оплатить лише свою частину.', href = '' } = {}) {
+  const button = href
+    ? `<a class="btn btn--secondary btn--block" href="${esc(href)}">${icon('users', 18)} Замовити разом</a>`
+    : `<button class="btn btn--secondary btn--block" type="button" data-create-group>${icon('users', 18)} Замовити разом</button>`;
+  return `<div class="together"><span class="together__head">${icon('users', 20)} Замовляєте на компанію?</span>
+    <p class="together__text">${esc(text)}</p>${button}</div>`;
+}
+
 export function badge(status) {
   const map = { paid: ['paid', 'оплачено'], waiting: ['waiting', 'очікує'], unpaid: ['unpaid', 'не оплатив'] };
   const [cls, text] = map[status] || ['waiting', status];

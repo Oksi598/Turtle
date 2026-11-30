@@ -124,10 +124,13 @@ export function openCreateGroup(restaurant, draft = {}) {
               items: cartItems.map(i => ({ dishId: i.dishId, quantity: i.quantity }))
             }
           });
+          const moved = cartItems.reduce((sum, i) => sum + i.quantity, 0);
           if (cartItems.length) clearCart();
           if (needName) await loadProfile();
           closeModal();
           navigate(`/g/${code}?invite=1`);
+          // ЛР4, проблема 2: явно кажемо, що страви не треба додавати заново
+          if (moved) toast(`Страви з вашого кошика (${moved}) уже в спільному кошику — додавати їх заново не потрібно`, 'info');
         } catch (err) {
           fieldError($('#cg-name'), err.message);
         }

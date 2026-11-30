@@ -218,3 +218,20 @@
 
 .backlink { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; color: var(--primary-700); font-weight: 600; cursor: pointer; padding: 6px 0; text-decoration: none; align-self: flex-start; }
 .backlink:hover { text-decoration: underline; }
+
+/* ---------- TogetherCallout: пропозиція замовити разом (ЛР4, проблема 1) ---------- */
+.together { display: flex; flex-direction: column; gap: var(--space-2); padding: 14px 16px; border-radius: var(--radius-m);
+  background: var(--secondary-100); border: 1.5px solid var(--primary-100); }
+.together__head { display: flex; align-items: center; gap: var(--space-2); color: var(--primary-700); font-weight: 700; }
+.together__text { font-size: 14px; line-height: 20px; color: var(--neutral-900); margin: 0; }
+
+/* ---------- Countdown: скільки лишилося до кінця збору (ЛР4, проблема 4) ---------- */
+.countdown { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--radius-m);
+  background: var(--secondary-100); font-weight: 600; font-size: 14px; line-height: 20px; }
+.countdown--soon { background: var(--warning-100); color: var(--warning); }
+.countdown--passed { background: var(--error-100); color: var(--error); }
+
+/* ---------- Підсвітка панелі після додавання страви (ЛР4, проблема 3) ---------- */
+@keyframes panelFlash { 0% { box-shadow: 0 0 0 0 var(--primary-100); } 30% { box-shadow: 0 0 0 6px var(--primary-100); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.panel--flash { animation: panelFlash 900ms ease-out; }
+.line--new { animation: fade 600ms ease-out; background: var(--secondary-100); border-radius: 8px; }

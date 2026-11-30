@@ -1,7 +1,7 @@
 // Оформлення особистого замовлення: адреса, страви, картка, оплата.
 import { api } from '../api.js';
 import { state, subscribe, defaultAddress, changeCartQuantity, clearCart, cartTotal } from '../store.js';
-import { icon, esc, money, emptyState, alertBox, cardOptions, busy } from '../ui.js';
+import { icon, esc, money, emptyState, alertBox, cardOptions, busy, togetherCallout } from '../ui.js';
 import { openAddressPicker } from '../address.js';
 import { navigate } from '../router.js';
 
@@ -43,6 +43,10 @@ export default async function checkout({ root }) {
         <div class="line"><span class="h5">До оплати</span><span class="h5">${money(total)}</span></div></div>
 
       ${lack > 0 ? alertBox(`Мінімальне замовлення — ${money(r.minOrder)}. Додайте страв ще на ${money(lack)}.`, 'warning') : ''}
+
+      ${r.allowsGroupOrders ? togetherCallout({
+        text: 'Це особисте замовлення — платите ви одні. Перенесіть страви в спільний кошик: друзі додадуть свої, і кожен оплатить лише свою частину.',
+        href: `/r/${r.slug}?together=1` }) : ''}
 
       <fieldset class="stack g3" style="border:0;padding:0;margin:0"><legend class="h6" style="margin-bottom:12px">Картка</legend>
         ${cardOptions(state.profile.cards, card)}</fieldset>

@@ -1,10 +1,10 @@
 // Сторінка закладу: меню з вкладками, особистий кошик і кнопка «Замовити разом».
 import { api } from '../api.js';
 import { state, subscribe, addToCart, changeCartQuantity, cartIsFromOther, cartTotal } from '../store.js';
-import { icon, esc, money, dishCard, restaurantMeta, emptyState, toast, alertBox } from '../ui.js';
+import { icon, esc, money, dishCard, restaurantMeta, emptyState, toast, alertBox, togetherCallout } from '../ui.js';
 import { openDishModal, confirmModal, openCreateGroup } from '../modals.js';
 
-export default async function restaurantPage({ root, params }) {
+export default async function restaurantPage({ root, params, query }) {
   const [data, myGroups] = await Promise.all([
     api(`/restaurants/${encodeURIComponent(params.slug)}`),
     api('/profile/groups').catch(() => [])
@@ -53,7 +53,8 @@ export default async function restaurantPage({ root, params }) {
       panel.innerHTML = `<h4>Ваш кошик</h4>
         ${emptyState({ iconName: 'cart', title: 'Кошик поки порожній',
           text: other ? `Зараз у кошику страви з ${other}. Якщо додати страву звідси, почнеться новий кошик.`
-                      : 'Додайте страви з меню або замовте разом із друзями.' })}`;
+                      : 'Додайте страви з меню або замовте разом із друзями.' })}
+        ${r.allowsGroupOrders ? togetherCallout() : ''}`;
       return;
     }
 
@@ -68,9 +69,10 @@ export default async function restaurantPage({ root, params }) {
         <div class="line"><span class="muted">Доставка</span><b>${r.deliveryFee ? money(r.deliveryFee) : 'безкоштовно'}</b></div>
         <div class="line"><span class="h5">Разом</span><span class="h5">${money(total)}</span></div></div>
       ${lack > 0 ? alertBox(`Мінімальне замовлення — ${money(r.minOrder)}. Додайте страв ще на ${money(lack)}.`, 'warning') : ''}
+      ${r.allowsGroupOrders ? togetherCallout({ text: 'Перенесемо ці страви в спільний кошик — друзі додадуть свої, і кожен оплатить лише свою частину.' }) : ''}
       ${lack > 0 ? `<button class="btn btn--primary btn--block" type="button" disabled>Оформити · ${money(total)}</button>`
                  : `<a class="btn btn--primary btn--block" href="/checkout">Оформити · ${money(total)}</a>`}
-      ${r.allowsGroupOrders ? `<button class="btn btn--text" type="button" data-create-group>Замовити разом із друзями</button>` : ''}`;
+`;
   }
 
   async function add(dish) {
@@ -107,5 +109,10 @@ export default async function restaurantPage({ root, params }) {
 
   renderMenu();
   renderCart();
+  // Перехід з оформлення «Замовити разом» (ЛР4, проблема 2): одразу відкриваємо вікно групи зі стравами з кошика
+  if (query?.get('together') === '1' && r.allowsGroupOrders) {
+    history.replaceState({}, '', `/r/${r.slug}`);
+    openCreateGroup(r);
+  }
   return subscribe(() => { renderMenu(); renderCart(); });
 }
